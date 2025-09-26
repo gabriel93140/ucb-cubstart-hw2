@@ -3,7 +3,7 @@
 //  discussion3
 //
 //  Created by Dylan Chhum on 7/26/24.
-//
+//  Edited by Gabriel SAVINAUD on 9/25/25
 
 import SwiftUI
 
@@ -16,13 +16,13 @@ struct ContentView: View {
             
             BlurView(style: .systemMaterialDark)
                 .ignoresSafeArea(.all)
-//           
+//
             VStack {
-                extraView()
                 albumView()
                 titleView()
-                timeView()
                 playbackView()
+                controlButtonsView()
+                additionalButtonsView()
             }
         }
     }
@@ -43,14 +43,35 @@ struct BlurView: UIViewRepresentable {
     }
 }
 
-
-struct titleView: View {
+struct albumView: View {
     var body: some View {
-        Text("Implement Me")
+        Image("SremmLife")
+            .resizable().padding(.horizontal,5)
+            .frame(maxWidth: .infinity, maxHeight: 400)
+            .cornerRadius(10)
     }
 }
 
-struct timeView: View {
+
+struct titleView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {  // Alignement à gauche
+            Text("No Type")
+                .foregroundColor(.white)
+                .font(.title2)
+                .fontWeight(.bold)
+            
+            Text("Rae Sremmurd")
+                .foregroundColor(.gray)
+                .font(.title3)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)  // Force l'alignement à gauche
+        .padding(.horizontal, 20)  // Espace sur les côtés
+        .padding(.top, 20)         // Espace avec l'image du dessus
+    }
+}
+
+struct playbackView: View {
     var body: some View {
         VStack {
             ZStack {
@@ -71,7 +92,7 @@ struct timeView: View {
                     .opacity(0.6)
                     .foregroundColor(.white)
                 Spacer()
-                Text("-2:53")
+                Text("-3:19")
                     .opacity(0.6)
                     .foregroundColor(.white)
             }
@@ -80,24 +101,76 @@ struct timeView: View {
     }
 }
 
-struct playbackView: View {
+        struct controlButtonsView: View {
+            var body: some View {
+                HStack(spacing: 40) {
+                    // Bouton shuffle/repeat
+                    Button(action: {}) {
+                        Image(systemName: "shuffle")  // Icône shuffle plus commune
+                            .font(.title2)
+                            .foregroundColor(.white)
+                    }
+                    
+                    // Bouton précédent
+                    Button(action: {}) {
+                        Image(systemName: "backward.fill")
+                            .font(.title)
+                            .foregroundColor(.white)
+                    }
+                    
+                    // Bouton play/pause
+                    Button(action: {}) {
+                        ZStack {
+                            Circle()
+                                .fill(Color.white)
+                                .frame(width: 60, height: 60)
+                            
+                            Image(systemName: "play.fill")
+                                .font(.title2)
+                                .foregroundColor(.black)
+                        }
+                    }
+                    
+                    // Bouton suivant
+                    Button(action: {}) {
+                        Image(systemName: "forward.fill")
+                            .font(.title)
+                            .foregroundColor(.white)
+                    }
+                    
+                    // Bouton AirPlay
+                    Button(action: {}) {
+                        Image(systemName: "airplayaudio")
+                            .font(.title2)
+                            .foregroundColor(.white)
+                    }
+                }
+                .padding(.vertical, 20)
+            }
+        }
+    
+                
+struct additionalButtonsView : View {
     var body: some View {
-        Text("Implement Me")
-    }
-}
-
-struct albumView : View {
-    var body: some View {
-        Image("Image")
-                .resizable()
-                .aspectRatio(contentMode: .fit)
-                .padding(10)
-    }
-}
-
-struct extraView : View {
-    var body: some View {
-        Text("Implement Me")
+        HStack(alignment: .center, spacing: 10) {
+            Spacer()
+            
+            Button(action: {}) {
+                Image(systemName: "square.and.arrow.up")
+                    .font(.title2)
+                    .foregroundColor(.white)
+            }
+            
+            Button(action: {}) {
+                Image(systemName: "list.bullet.circle")
+                    .font(.title2)
+                    .foregroundColor(.white)
+                Image("list.bullet")
+            }
+        }
+        .padding(.vertical,10)
+        .padding(.horizontal,10)
+    
     }
 }
 
